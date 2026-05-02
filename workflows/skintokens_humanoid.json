@@ -1,0 +1,245 @@
+{
+  "id": "b5cbfbb5-0e0c-4779-8366-d3ff0f0482fd",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "SkinTokensLoadMesh",
+      "pos": [-430, -240],
+      "size": [270, 82],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source_folder",
+          "name": "source_folder",
+          "type": "COMBO",
+          "widget": {"name": "source_folder"},
+          "link": null
+        },
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "COMBO",
+          "widget": {"name": "file_path"},
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "mesh_path",
+          "name": "mesh_path",
+          "type": "STRING",
+          "links": [1]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-skintokens",
+        "Node name for S&R": "SkinTokensLoadMesh"
+      },
+      "widgets_values": ["input", "assets/giraffe.glb"]
+    },
+    {
+      "id": 2,
+      "type": "SkinTokensLoadModel",
+      "pos": [-430, -80],
+      "size": [330, 82],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model_ckpt",
+          "name": "model_ckpt",
+          "type": "COMBO",
+          "widget": {"name": "model_ckpt"},
+          "link": null
+        },
+        {
+          "localized_name": "hf_path",
+          "name": "hf_path",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {"name": "hf_path"},
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "SKINTOKENS_MODEL",
+          "links": [2]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-skintokens",
+        "Node name for S&R": "SkinTokensLoadModel"
+      },
+      "widgets_values": [
+        "experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt",
+        "None"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SkinTokensAutoRig",
+      "pos": [-35, -210],
+      "size": [330, 318],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mesh_path",
+          "name": "mesh_path",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "SKINTOKENS_MODEL",
+          "link": 2
+        },
+        {
+          "localized_name": "output_name",
+          "name": "output_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {"name": "output_name"},
+          "link": null
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "shape": 7,
+          "type": "INT",
+          "widget": {"name": "top_k"},
+          "link": null
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {"name": "top_p"},
+          "link": null
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {"name": "temperature"},
+          "link": null
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {"name": "repetition_penalty"},
+          "link": null
+        },
+        {
+          "localized_name": "num_beams",
+          "name": "num_beams",
+          "shape": 7,
+          "type": "INT",
+          "widget": {"name": "num_beams"},
+          "link": null
+        },
+        {
+          "localized_name": "use_skeleton",
+          "name": "use_skeleton",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {"name": "use_skeleton"},
+          "link": null
+        },
+        {
+          "localized_name": "use_transfer",
+          "name": "use_transfer",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {"name": "use_transfer"},
+          "link": null
+        },
+        {
+          "localized_name": "use_postprocess",
+          "name": "use_postprocess",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {"name": "use_postprocess"},
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "asset_output_path",
+          "name": "asset_output_path",
+          "type": "STRING",
+          "links": [3]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-skintokens",
+        "Node name for S&R": "SkinTokensAutoRig"
+      },
+      "widgets_values": [
+        "skintokens_tokenrig.glb",
+        5,
+        0.95,
+        1.0,
+        2.0,
+        10,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "SkinTokensPreviewAsset",
+      "pos": [390, -175],
+      "size": [380, 100],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "asset_output_path",
+          "name": "asset_output_path",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-skintokens",
+        "Node name for S&R": "SkinTokensPreviewAsset"
+      },
+      "widgets_values": [""]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "STRING"],
+    [2, 2, 0, 3, 1, "SKINTOKENS_MODEL"],
+    [3, 3, 0, 4, 0, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [580, 420]
+    },
+    "frontendVersion": "1.36.13",
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

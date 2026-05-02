@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-skintokens"
+description = "SkinTokens TokenRig automatic rigging nodes for ComfyUI"
+version = "0.1.0"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/VAST-AI-Research/SkinTokens"
+
+[tool.comfy]
+PublisherId = "skintokens"
+DisplayName = "SkinTokens"
+Icon = ""

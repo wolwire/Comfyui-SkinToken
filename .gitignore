@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+experiments/
+models/
+outputs/
+results/
+tmp_ckpt/
+
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.ply
+!assets/giraffe.glb
